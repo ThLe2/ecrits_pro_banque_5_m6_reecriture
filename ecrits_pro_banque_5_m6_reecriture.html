@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier de réécriture — Rendre concis, synthétiser des extraits</title>
+<style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.item{border-top:1px solid var(--filet);padding:12px 0}
+.item:first-of-type{border-top:0}
+.item .lb{font-size:15.5px;margin:0 0 6px}
+.item .lb .n{font-weight:800;color:var(--prune-fonce);margin-right:6px}
+.item textarea{width:100%;box-sizing:border-box;min-height:54px;padding:9px 12px;border:1.5px solid #D9C7D3;border-radius:8px;font:inherit;font-size:15px;line-height:1.5;background:#fff;resize:vertical}
+.item textarea.long{min-height:120px}
+.item textarea:disabled{background:#F7F1F5;color:#4A4A4A}
+.item .cpt{font-size:12.5px;color:var(--gris-moyen);margin:3px 0 0}
+.item .ret{display:none;margin-top:8px;border-radius:8px;padding:9px 12px;font-size:14.5px;background:#F7F1F5;border-left:4px solid var(--gris-moyen)}
+.item .ret.ok{background:#EEF7F1;border-left-color:var(--ok)}
+.item .ret.ko{background:#FDF1EC;border-left-color:#C0612B}
+.item .ret b.v{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.item .ret.ok b.v{color:var(--ok)}.item .ret.ko b.v{color:#A4501F}
+body .item.vu .ret{display:block}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;border:0;padding:12px 22px;border-radius:8px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.btn:hover{background:var(--prune-fonce)}.btn:disabled{background:#B9A9B4;cursor:default}
+.btn.sec{background:#fff;color:var(--prune);border:1.5px solid var(--prune)}
+.fige{display:inline-block;background:#F4E6EE;color:var(--prune-fonce);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:20px}
+.msg{font-weight:700;font-size:14px;color:var(--ko)}
+.barre{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.score{background:var(--prune-fonce);color:#fff;border-radius:10px;padding:16px 20px;margin:16px 0;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.score .gros{font-family:Georgia,serif;font-size:30px;font-weight:700}.score .lib{font-size:14.5px;color:#EAD3E3}
+.ex{background:#FBF7FA;border:1px dashed #D9C7D3;border-radius:8px;padding:9px 12px;font-size:14.5px;margin:8px 0 4px}
+</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">Écrits professionnels 5 · banque et assurance <span>/</span> Module 6</div><h1>Rendre concis, synthétiser des extraits</h1><p class="sous">Atelier de réécriture — écrivez votre version, puis comparez avec les propositions</p>
+</div></header>
+<div class="wrap">
+<div class="carte">
+<div class="enc"><span class="t">CE QUE VOUS ALLEZ FAIRE</span>Deux séries. D'abord, rendez cinq phrases plus concises ; ensuite, synthétisez quatre extraits en une ou deux phrases. <b>Écrivez d'abord votre version</b> dans chaque zone : le copier-coller est désactivé.
+Quand l'atelier est complet, validez-le : vos réponses sont figées, puis les propositions s'affichent sous chacune d'elles.
+Plusieurs réponses sont souvent possibles : le repérage automatique est indicatif, c'est votre comparaison qui compte. Aucun résultat n'est transmis : c'est un entraînement.</div>
+<div class="enc ci"><span class="t">CE QUE VOUS POUVEZ GARDER SOUS LES YEUX</span>La fiche mémo du module, en particulier le tableau des procédés de la concision et les quatre étapes de la synthèse.</div>
+</div>
+<div id="ateliers"></div>
+<div id="final"></div>
+<div class="barre"><button class="btn sec" id="rejouer">↻ Recommencer l'atelier</button>
+<span style="font-size:13px;color:var(--gris-moyen)">Le rejeu efface toutes les réponses.</span></div>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</div>
+<script>
+['paste','drop'].forEach(ev=>document.addEventListener(ev,e=>{ if(e.target.tagName==='TEXTAREA') e.preventDefault(); }));
+const AT = [
+ {
+  "titre": "Rendre les phrases plus concises",
+  "consigne": "Rendez les phrases suivantes plus concises. Supprimez notamment toutes les conjonctions et les pronoms relatifs (que, qui).",
+  "exemple": "Il est d'accord pour que la réunion soit reportée. → Il accepte un report de la réunion.",
+  "items": [
+   {
+    "id": "a0i0",
+    "lb": "Le ministre des finances s'oppose à ce que des crédits soient débloqués, il est vraisemblable qu'il aura gain de cause.",
+    "prop": "Le ministre des finances s'oppose au <b>déblocage des crédits</b> : il aura sans doute gain de cause.",
+    "attendus": [
+     "déblocage"
+    ],
+    "interdits": [
+     "à ce que",
+     "il est vraisemblable"
+    ],
+    "mots": null,
+    "long": false
+   },
+   {
+    "id": "a0i1",
+    "lb": "Il y a longtemps que les habitants refusent que l'usine soit construite.",
+    "prop": "Les habitants refusent la <b>construction de l'usine</b> depuis longtemps.",
+    "attendus": [
+     "construction"
+    ],
+    "interdits": [
+     "il y a",
+     "que l'usine"
+    ],
+    "mots": null,
+    "long": false
+   },
+   {
+    "id": "a0i2",
+    "lb": "Il va sans dire que nous sommes heureux que vous ayez gagné.",
+    "prop": "Nous sommes bien entendu heureux de <b>votre victoire</b>. <i>ou</i> Vous avez gagné : nous en sommes heureux.",
+    "attendus": [
+     "victoire",
+     "succès",
+     "réussite"
+    ],
+    "interdits": [
+     "il va sans dire",
+     "que vous ayez"
+    ],
+    "mots": null,
+    "long": false
+   },
+   {
+    "id": "a0i3",
+    "lb": "Il prononce des discours qui n'ont aucune continuité logique, il est évident qu'il a un public qui ne l'écoute pas.",
+    "prop": "Ses discours sont <b>incohérents</b> : le public est <b>inattentif</b>.",
+    "attendus": [
+     "incohérent",
+     "décousu",
+     "inattentif",
+     "distrait"
+    ],
+    "interdits": [
+     "qui n'ont",
+     "qui ne l'écoute"
+    ],
+    "mots": null,
+    "long": false
+   },
+   {
+    "id": "a0i4",
+    "lb": "On voit bien que leurs caractères ne peuvent s'accorder.",
+    "prop": "Leurs caractères sont manifestement <b>incompatibles</b>.",
+    "attendus": [
+     "incompatible",
+     "inconciliable",
+     "opposé"
+    ],
+    "interdits": [
+     "on voit bien",
+     "ne peuvent"
+    ],
+    "mots": null,
+    "long": false
+   }
+  ]
+ },
+ {
+  "titre": "Synthétiser des extraits",
+  "consigne": "Synthétisez chacun des extraits suivants en une ou deux phrases. Reformulez avec vos propres mots.",
+  "exemple": "« Le téléphone portable permet d'amener au bureau un peu de son univers privé. C'est un cordon ombilical en somme. Le sociologue Francis Jauréguiberry évoque le « cocooning téléphonique », et précise que le mobile permet d'être « rassuré par des êtres chers à des moments difficiles de la journée ». » → Le mobile apporte une partie de la sphère privée au travail. Un sociologue estime que le portable nous réconforte.",
+  "items": [
+   {
+    "id": "a1i0",
+    "lb": "« [L'iPad] a sa place partout : sur les genoux, le buste, au bout des bras, posé sur n'importe quelle surface. À la fois nomade et sédentaire, il est consultable de n'importe quel endroit, que l'on soit assis, debout, couché, affalé. » (Michel Eltchaninoff)",
+    "prop": "L'iPad s'utilise partout, quelles que soient la surface et la position.",
+    "attendus": [],
+    "interdits": [],
+    "mots": null,
+    "long": true
+   },
+   {
+    "id": "a1i1",
+    "lb": "« Ce qui est nouveau, à l'heure actuelle, c'est que la technologie ouvre des espaces nouveaux en reliant socialement les individus. Il est assez impressionnant de voir la façon dont Facebook connecte l'humanité à travers la Terre, et cela pas uniquement de façon virtuelle puisqu'il peut générer d'importants rassemblements. » (Carlos Moreno)",
+    "prop": "La technologie crée des lieux inédits, générateurs de lien social : Facebook suscite ainsi des relations internationales, virtuelles et réelles.",
+    "attendus": [],
+    "interdits": [],
+    "mots": null,
+    "long": true
+   },
+   {
+    "id": "a1i2",
+    "lb": "« Quand on reçoit une lettre, on reçoit un objet, une chose. Le courrier électronique est, au sens littéral, dématérialisé, désincarné. Ce n'est pas un objet. » (Benoît Melançon)",
+    "prop": "La lettre est un objet concret, l'e-mail est immatériel.",
+    "attendus": [],
+    "interdits": [],
+    "mots": null,
+    "long": true
+   },
+   {
+    "id": "a1i3",
+    "lb": "« L'élevage industriel offre au bétail des conditions de vie et de mort très contestées et les scientifiques s'accordent à dire que la production massive de viande est une catastrophe écologique. » (lemonde.fr)",
+    "prop": "L'élevage industriel est remis en cause pour des raisons éthiques et, selon les scientifiques, écologiques. <i>ou</i> L'élevage industriel est controversé pour les conditions d'élevage déplorables et, selon les scientifiques, pour son impact écologique.",
+    "attendus": [],
+    "interdits": [],
+    "mots": null,
+    "long": true
+   }
+  ]
+ }
+];
+const TOTAL = 9;
+const etat = AT.map(()=>({valide:false, proches:0}));
+const mots = s => (s.match(/[A-Za-zÀ-ÿœŒ0-9][A-Za-zÀ-ÿœŒ0-9'’-]*/g)||[]).length;
+const norm = s => ' ' + s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-zà-ÿœ0-9' -]/g,' ').replace(/\s+/g,' ') + ' ';
+function contient(rep, m){ const r = norm(rep), t = norm(m).trim(); return r.indexOf(' ' + t + ' ') >= 0 || (t.length >= 5 && r.indexOf(' ' + t) >= 0); }
+function rendre(){
+  document.getElementById('ateliers').innerHTML = AT.map((a,i)=>`
+   <h2><span class="num">${i+1} ·</span>${a.titre}</h2>
+   <div class="carte" id="at${i}">
+    <div class="situ">${a.consigne}</div>
+    ${a.exemple ? `<div class="ex"><b>Exemple :</b> ${a.exemple}</div>` : ''}
+    ${a.items.map((it,k)=>`
+     <div class="item" id="it_${it.id}">
+      <p class="lb"><span class="n">${k+1}.</span>${it.lb}</p>
+      <textarea id="${it.id}" class="${it.long?'long':''}" spellcheck="false" placeholder="Votre version…"></textarea>
+      ${it.mots ? `<p class="cpt" id="c_${it.id}">0 mot · ${it.mots[0]===it.mots[1] ? it.mots[0]+' mots exactement' : 'de '+it.mots[0]+' à '+it.mots[1]+' mots'}</p>` : ''}
+      <div class="ret" id="r_${it.id}"></div>
+     </div>`).join('')}
+    <div class="barre"><button class="btn" id="btn${i}">Valider l'atelier ${i+1} et voir les propositions</button><span id="fige${i}"></span></div>
+   </div>`).join('');
+  AT.forEach((a,i)=>{
+    document.getElementById('btn'+i).addEventListener('click',()=>valider(i));
+    a.items.forEach(it=>{ if(it.mots) document.getElementById(it.id).addEventListener('input',e=>{ const n=mots(e.target.value);
+      document.getElementById('c_'+it.id).textContent = n + (n>1?' mots':' mot') + ' · ' + (it.mots[0]===it.mots[1] ? it.mots[0]+' mots exactement' : 'de '+it.mots[0]+' à '+it.mots[1]+' mots'); }); });
+  });
+}
+function valider(i){
+  if(etat[i].valide) return;
+  const a = AT[i];
+  for(const it of a.items){ const el=document.getElementById(it.id); if(el.value.trim().length<2){ document.getElementById('fige'+i).innerHTML='<span class="msg">Écrivez une version pour chaque phrase avant de valider.</span>'; el.focus(); return; } }
+  let proches = 0;
+  a.items.forEach(it=>{
+    const el=document.getElementById(it.id), v=el.value; el.disabled=true;
+    const reste = it.interdits.find(m=>contient(v,m));
+    const ok = !reste && it.attendus.some(m=>contient(v,m));
+    let verdict, cls;
+    if(reste){ verdict = 'À reprendre : « ' + reste + ' » est toujours là'; cls='ko'; }
+    else if(it.mots){ const n=mots(v); const dans = n>=it.mots[0] && n<=it.mots[1];
+      verdict = n + ' mots — ' + (dans ? 'nombre de mots respecté' : 'hors de la consigne'); cls = dans?'ok':'ko'; if(dans) proches++; }
+    else if(ok){ verdict='Proche d\'une proposition'; cls='ok'; proches++; }
+    else if(it.attendus.length){ verdict='Comparez avec les propositions'; cls=''; }
+    else { verdict='Comparez avec la proposition'; cls=''; }
+    const r=document.getElementById('r_'+it.id); r.className='ret '+cls;
+    r.innerHTML = `<b class="v">${verdict}</b>${it.prop}`;
+    document.getElementById('it_'+it.id).classList.add('vu');
+  });
+  etat[i] = {valide:true, proches};
+  const b=document.getElementById('btn'+i); b.disabled=true; b.textContent='Atelier validé';
+  document.getElementById('fige'+i).innerHTML='<span class="fige">Réponses figées</span>';
+  bilan();
+}
+function bilan(){
+  const faits = etat.filter(e=>e.valide).length;
+  if(faits < AT.length){ document.getElementById('final').innerHTML = `<div class="carte"><div class="enc"><span class="t">AVANCEMENT</span>${faits} atelier${faits>1?'s':''} sur ${AT.length} validé${faits>1?'s':''}.</div></div>`; return; }
+  const s = etat.reduce((t,e)=>t+e.proches,0);
+  document.getElementById('final').innerHTML = `
+   <h2><span class="num">${AT.length+1} ·</span>Votre bilan</h2>
+   <div class="score"><span class="gros">${s} / ${TOTAL}</span><span class="lib">réponses proches d'une proposition — repérage indicatif</span></div>
+   <div class="carte"><div class="enc"><span class="t">CE QUE VOUS EN FAITES</span>Comparez la longueur de vos phrases à celle des propositions : la vôtre dit-elle tout, en aussi peu de mots ? Une version différente est valable si elle garde toutes les idées sans contresens.</div></div>`;
+}
+document.getElementById('rejouer').addEventListener('click',()=>location.reload());
+rendre();
+</script>
+</body></html>
